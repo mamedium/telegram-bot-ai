@@ -27,15 +27,18 @@ app.register(cors);
 app.post("/api/webhook", async (request, reply) => {
 	try {
 		const update = request.body as TelegramUpdate;
+		console.log({ update });
 		const message = update.message;
 
-		if (!message || !message.text) {
+		if (!message || !message.text || !message.photo?.length) {
 			return reply.code(200).send({ ok: true });
 		}
 
 		const chatId = message.chat.id;
 		const userMessage = message.text;
 		const userName = message.from?.first_name || "User";
+		const photoUrl = message.photo[0].big_file_id;
+		console.log({ messagePhoto: message?.photo });
 
 		console.log(
 			`Received message from ${userName} (${chatId}): ${userMessage}`,
@@ -50,7 +53,7 @@ app.post("/api/webhook", async (request, reply) => {
 		// Send response back to user
 		await telegramService.sendMessage({
 			chat_id: chatId,
-			text: aiResponse,
+			text: aiResponse || "Sorry, the AI is out of balance",
 			parse_mode: "Markdown",
 		});
 

@@ -16,12 +16,20 @@ export interface TelegramChat {
 	last_name?: string;
 }
 
+export interface TelegramPhoto {
+	small_file_id: string;
+	small_file_unique_id: string;
+	big_file_id: string;
+	big_file_unique_id: string;
+}
+
 export interface TelegramMessage {
 	message_id: number;
 	from?: TelegramUser;
 	chat: TelegramChat;
 	date: number;
 	text?: string;
+	photo?: TelegramPhoto[];
 	entities?: TelegramMessageEntity[];
 }
 

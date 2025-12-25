@@ -32,7 +32,7 @@ export class AIService {
 				role: "system",
 				content: "You are a helpful AI assistant. Be concise and friendly.",
 			},
-			...conversationHistory,
+			...conversationHistory.slice(-20), // ✅ Using the last 20 messages
 			{
 				role: "user",
 				content: userMessage,
