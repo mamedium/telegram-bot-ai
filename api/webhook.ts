@@ -30,7 +30,9 @@ app.post("/api/webhook", async (request, reply) => {
 		console.log({ update });
 		const message = update.message;
 
-		if (!message || (!message.text && !message.photo?.length)) {
+		// TODO enable later when processing image have been done
+		// if (!message || (!message.text && !message.photo?.length)) {
+		if (!message || !message.text) {
 			console.log("No message or photo received");
 			return reply.code(200).send({ ok: true });
 		}
@@ -38,7 +40,7 @@ app.post("/api/webhook", async (request, reply) => {
 		const chatId = message.chat.id;
 		const userMessage = message.text;
 		const userName = message.from?.first_name || "User";
-		const photoUrl = message.photo[0].big_file_id;
+		// const photoUrl = message?.photo?.[0]?.big_file_id;
 		console.log({ messagePhoto: message?.photo });
 
 		console.log(
@@ -50,11 +52,12 @@ app.post("/api/webhook", async (request, reply) => {
 
 		// Generate AI response
 		const aiResponse = await aiService.generateResponse(userMessage);
+		console.log(`Generated AI response: ${aiResponse}`);
 
 		// Send response back to user
 		await telegramService.sendMessage({
 			chat_id: chatId,
-			text: aiResponse || "Sorry, the AI is out of balance",
+			text: aiResponse,
 			parse_mode: "Markdown",
 		});
 
