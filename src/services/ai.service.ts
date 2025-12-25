@@ -18,6 +18,8 @@ interface OpenAIResponse {
 	};
 }
 
+const FALLBACK_MESSAGE = "I'm sorry, I couldn't generate a response at this time.";
+
 export class AIService {
 	private readonly baseUrl = "https://api.openai.com/v1/chat/completions";
 
@@ -56,11 +58,12 @@ export class AIService {
 
 			if (!response.ok) {
 				const error = await response.text();
-				throw new Error(`OpenAI API error: ${error}`);
+				console.log(`OpenAI API error: ${error}`);
 			}
 
 			const data = (await response.json()) as OpenAIResponse;
-			return data.choices[0].message.content;
+      console.log({ data });
+			return data.choices[0].message.content || FALLBACK_MESSAGE;
 		} catch (error) {
 			console.error("Error generating AI response:", error);
 			throw error;
