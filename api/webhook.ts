@@ -30,7 +30,8 @@ app.post("/api/webhook", async (request, reply) => {
 		console.log({ update });
 		const message = update.message;
 
-		if (!message || !message.text || !message.photo?.length) {
+		if (!message || (!message.text && !message.photo?.length)) {
+			console.log("No message or photo received");
 			return reply.code(200).send({ ok: true });
 		}
 
